@@ -49,7 +49,7 @@ The model is built in Simulink from the two equations (one integrator per state)
 | PID (Kp = 100, Ki = 200, Kd = 10) | 0.9 % | 0.27 s | 0 | **1100 V** |
 
 What the numbers show:
-- **P:** the plant is type 0, so the error is $1/(1+K_pG(0)) = 1/10.99 = 9.1\%$. Increasing Kp cannot fix it: the closed-loop poles are $-6 \pm j\sqrt{2K_p-15.98}$, so the real part is fixed at −6 and only the oscillation grows.
+- **P:** the plant is type 0, so the error is $1/(1+K_pG(0)) = 1/10.99$, i.e. 9.1 %. Increasing Kp cannot fix it: the closed-loop poles are $-6 \pm j\sqrt{2K_p-15.98}$, so the real part is fixed at −6 and only the oscillation grows.
 - **PI:** the zero at $-K_i/K_p = -2$ cancels the slow motor pole, the loop reduces to $200/(s(s+10))$ and the overshoot follows exactly from ζ = 0.354.
 - **PID:** the response is excellent, but the step in the error passes through the derivative term: $u(0^+) = K_p + K_dN = 100 + 1000 = 1100$ V.
 
